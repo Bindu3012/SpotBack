@@ -217,7 +217,7 @@ I worked through five analysis and review activities:
 
 These activities helped me become more familiar with the codebase and understand how the different parts of SpotBack work together.
 
-For details, see [AI-Assisted Development Experience](docs/AI_ASSISTED_DEVELOPMENT.md).
+For details, go through AI_ASSISTED_DEVELOPMENT.md
 
 ## Known Limitations
 
