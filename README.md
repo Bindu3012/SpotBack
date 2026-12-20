@@ -1,191 +1,212 @@
-# SpotBack — Campus Lost & Found
-
-SpotBack is a MERN application for reporting lost belongings and sharing photographs of items found around a campus. A student can browse, search and filter reports, update a report's status, and delete a report. FOUND reports require a real photograph; LOST reports display a category/title-matched illustration by default.
+# SpotBack – Campus Lost & Found
 
 **Tagline:** Catch it. Click it. Return it.
 
+SpotBack is a MERN-based campus Lost & Found application that helps students report lost belongings, share found items with photographs, and browse reports to help belongings find their owners.
+
 ## Features
 
-- Create LOST and FOUND reports.
-- Require a JPG, PNG or WebP photo (up to 5 MB) when creating a FOUND report.
-- Upload photographs to Cloudinary; save the secure image URL and Cloudinary public ID in MongoDB.
-- Display the uploaded photo on a report card. If no photo exists, display a built-in illustration that recognises common item names such as charger and book, then falls back to the selected category.
-- Search reports by title, description or location.
-- Filter by LOST/FOUND type, category and OPEN/CLAIMED/RESOLVED status.
-- Update report status and delete reports (including the associated Cloudinary image, when configured).
-- Paginate report results and show API/database health.
-- Responsive React interface with SpotBack mascot branding.
+- Create LOST and FOUND item reports.
+- Upload photos for FOUND reports using Cloudinary.
+- Display item images or category-based illustrations.
+- Search reports by title, description and location.
+- Filter by item type, category and status.
+- Update item status: OPEN, CLAIMED or RESOLVED.
+- Delete reports and associated Cloudinary images.
+- Paginated item listings.
+- Responsive React interface.
+- Backend and database health check.
 
-## Technology
+## Technology Stack
 
-- MongoDB Atlas with Mongoose
-- Node.js and Express
-- React and Vite
-- Zod request validation
-- Multer in-memory uploads
-- Cloudinary image hosting
-- Helmet and CORS
+| Technology | Purpose |
+|---|---|
+| React + Vite | Frontend |
+| Node.js + Express | Backend and REST APIs |
+| MongoDB + Mongoose | Database |
+| Cloudinary | Image storage |
+| Multer | Image upload handling |
+| Zod | Request validation |
+| Helmet + CORS | Backend security and cross-origin configuration |
 
-## Project structure
+## Project Structure
 
 ```text
 SpotBack/
-  client/
-    public/spotback-logo.png
-    src/App.jsx
-    src/App.css
-    src/index.css
-    src/main.jsx
-    index.html
-    package.json
-    vite.config.js
-    eslint.config.js
-  server/
-    src/config/database.js
-    src/config/cloudinary.js
-    src/controllers/itemController.js
-    src/middleware/
-    src/models/Item.js
-    src/routes/itemRoutes.js
-    src/validators/itemValidator.js
-    src/app.js
-    src/server.js
-    tests/itemValidator.test.js
-    package.json
-    .env.example
-  postman/SpotBack.postman_collection.json
-  .gitignore
-  package.json
-  README.md
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── App.jsx
+│       ├── App.css
+│       ├── index.css
+│       └── main.jsx
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── validators/
+│   │   ├── app.js
+│   │   └── server.js
+│   ├── tests/
+│   ├── .env.example
+│   └── package.json
+├── postman/
+│   └── SpotBack.postman_collection.json
+├── package.json
+├── .gitignore
+└── README.md
 ```
 
-## Requirements
+## Installation and Setup
 
-- Node.js 22.12.0 or newer
-- npm
-- A MongoDB Atlas connection string (or another MongoDB URI)
-- A Cloudinary account for FOUND-item photo uploads
+**Requirements:** Node.js 22.12.0 or newer, npm, MongoDB and a Cloudinary account for image uploads.
 
-## Setup on Windows (VS Code Command Prompt)
+### 1. Clone the repository
 
-### 1. Keep your existing environment file safe
+```bash
+git clone https://github.com/Bindu3012/SpotBack.git
+cd SpotBack
+```
 
-This project archive intentionally does **not** contain a `.env` file.
+### 2. Install dependencies
 
-If you already have `D:\findit-campus\server\.env`, keep it. Do not replace it with `.env.example`, and do not share its contents. It contains your MongoDB credentials.
+```bash
+npm install
+npm run install:all
+```
 
-If setting up a fresh copy, create `server\.env` by copying `server\.env.example` and enter your own values.
+### 3. Configure environment variables
 
-### 2. Configure the server environment
-
-The server needs these variables:
+Create `server/.env` using `server/.env.example`.
 
 ```env
 PORT=5000
 NODE_ENV=development
-MONGODB_URI=your_existing_mongodb_connection_string
+MONGODB_URI=your_mongodb_connection_string
 CLIENT_URL=http://localhost:5173
 CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-Keep the MongoDB URI you have already verified. Do not change the database name in the URI unless you intentionally want to use a different database. Cloudinary values are available in the Cloudinary Console. They are needed for photo uploads; the API can start without them, but an image upload will return a configuration error until they are set.
+Never commit your actual `.env` file or expose credentials.
 
-### 3. Install backend dependencies
+### 4. Start the backend
 
-Open a Command Prompt terminal:
-
-```cmd
-cd /d D:\findit-campus\server
-npm install
+```bash
+npm run dev:server
 ```
 
-### 4. Install frontend dependencies
+### 5. Start the frontend
 
-Open a second Command Prompt terminal:
+Open another terminal:
 
-```cmd
-cd /d D:\findit-campus\client
-npm install
+```bash
+npm run dev:client
 ```
 
-### 5. Start the backend
+Open `http://localhost:5173` in your browser.
 
-In the server terminal:
+### 6. Verify backend health
 
-```cmd
-npm run dev
-```
+Open:
 
-Expected messages:
+`http://localhost:5000/api/health`
 
-```text
-MongoDB connected
-SpotBack API listening on http://localhost:5000
-```
+A successful response confirms that the API is running and MongoDB is connected.
 
-### 6. Start the frontend
+## API Endpoints
 
-In the client terminal:
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API and database health |
+| GET | `/api/items` | Retrieve all reports |
+| GET | `/api/items/:id` | Retrieve a specific report |
+| POST | `/api/items` | Create a report |
+| PATCH | `/api/items/:id/status` | Update report status |
+| DELETE | `/api/items/:id` | Delete a report |
 
-```cmd
-npm run dev
-```
+## Application Screenshots
 
-Open the URL Vite prints, normally `http://localhost:5173/`.
+### Homepage
+![SpotBack Homepage](screenshots/homepage.png)
 
-### 7. Confirm API health
+### Lost and Found Items
+![Items Listing](screenshots/items-list.png)
 
-Open `http://localhost:5000/api/health`. A successful response includes:
+### How It Works
+![How It Works](screenshots/how-it-works.png)
 
-```json
-{
-  "success": true,
-  "message": "SpotBack API is running",
-  "database": "connected"
-}
-```
+### Backend Health Check
+![Backend Health](screenshots/backend-health.png)
 
-## Test checklist
+### GET API Response
+![GET API Response](screenshots/api-get-items.png)
 
-1. Create a LOST report named `USB Charger` in Electronics. The card should show the charger illustration.
-2. Create a LOST report named `Physics Book` in Books. The card should show the book illustration.
-3. Create a FOUND report and upload a JPG, PNG or WebP photo smaller than 5 MB.
-4. Confirm the FOUND card displays the uploaded photograph.
-5. Refresh the browser. The photograph should still display because it is hosted in Cloudinary.
-6. Search for an item title and try the type/category/status filters.
-7. Change an OPEN item to CLAIMED, then RESOLVED.
-8. Delete a test report and verify that it disappears from the dashboard and MongoDB.
-9. Run backend validation tests:
+## Testing
 
-```cmd
-cd /d D:\findit-campus\server
+**Framework:** Vitest
+
+Run backend tests:
+
+```bash
+cd server
 npm test
 ```
 
-10. Build the production frontend:
+**Existing test results:**
 
-```cmd
-cd /d D:\findit-campus\client
+- Test files passed: 1
+- Tests passed: 5
+- Tests failed: 0
+
+The existing tests cover:
+- Valid LOST report validation.
+- Invalid title validation.
+- Valid FOUND report validation.
+- Default pagination values.
+- Unsupported status validation.
+
+Build the frontend:
+
+```bash
+cd client
 npm run build
 ```
 
-## Postman
+## AI-Assisted Development – Code0
 
-Import `postman/SpotBack.postman_collection.json` into Postman. The collection includes health, list, create LOST, create FOUND (form-data with a local file), get-by-ID, update-status and delete requests. For the FOUND request, choose an actual image file in the `image` form-data row.
+Used Code0, an AI coding assistant integrated into Visual Studio Code, for five development analysis and review activities.
 
-## Existing MongoDB records
+| Activity | Description |
+|---|---|
+| 1. Project Architecture | Reviewed project structure and MERN architecture. |
+| 2. React Frontend | Analysed components, forms, state management and API integration. |
+| 3. Backend API | Reviewed Express routes, controllers, validation and error handling. |
+| 4. Database and Cloudinary | Analysed MongoDB CRUD operations and image storage integration. |
+| 5. Testing and Debugging | Reviewed existing tests, identified coverage gaps and examined edge cases. |
 
-The new `imageUrl` and `imagePublicId` fields are optional. Existing records without those fields remain readable and display a default illustration. No collection reset or manual migration is needed. The server continues to use the database specified by the existing `MONGODB_URI` in `server/.env`.
+**Outcome:** Improved understanding of the codebase, application workflows, API integration, database operations and testing.
 
-## Important current limitations
+All five existing backend validator tests passed during the reported test run.
 
-- The current MVP has no login, user accounts or ownership permissions. Status updates and deletion are not restricted to the original reporter. Do not expose this version publicly with sensitive data until authentication and authorization are implemented.
-- Contact notes are public report text. Do not put private phone numbers or personal information there unless appropriate for your project rules.
-- A photo is mandatory for new FOUND reports. Existing FOUND records without photos continue to display their category-based illustration.
-- Cloudinary uploads require internet access and valid Cloudinary credentials.
+## Current Limitations
 
-## Code quality and GitHub
+- Authentication and user-specific permissions are not implemented.
+- Contact notes are visible in public reports.
+- FOUND reports require an image.
+- Cloudinary uploads require valid credentials and internet access.
 
-Before pushing to GitHub, verify `.gitignore` excludes `.env`, `node_modules` and build output. Commit `.env.example`, never the real `.env` file. Add your own screenshots and a short, truthful Code0 development log before final submission.
+## Future Improvements
+
+- Add user authentication and authorization.
+- Introduce automated API integration tests.
+- Add frontend component tests.
+- Improve reporting and search functionality.
+
+---
+
+**GitHub Repository:** https://github.com/Bindu3012/SpotBack
