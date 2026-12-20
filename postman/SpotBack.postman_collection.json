@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "SpotBack API",
+    "description": "Manual API checks for SpotBack. Set baseUrl to http://localhost:5000.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "itemId", "value": "PASTE_ITEM_ID_HERE" }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "List items",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items?page=1&limit=12" }
+    },
+    {
+      "name": "Create LOST report (JSON)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Black USB Charger\",\n  \"description\": \"A black USB-C charger was misplaced near the library.\",\n  \"type\": \"LOST\",\n  \"category\": \"ELECTRONICS\",\n  \"location\": \"Central Library\",\n  \"occurredAt\": \"2026-12-19\",\n  \"contactNote\": \"Contact the campus help desk.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Create FOUND report (form-data)",
+      "request": {
+        "method": "POST",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "title", "value": "Blue Notebook", "type": "text" },
+            { "key": "description", "value": "A blue notebook found near the library entrance.", "type": "text" },
+            { "key": "type", "value": "FOUND", "type": "text" },
+            { "key": "category", "value": "BOOKS", "type": "text" },
+            { "key": "location", "value": "Central Library", "type": "text" },
+            { "key": "occurredAt", "value": "2026-12-19", "type": "text" },
+            { "key": "contactNote", "value": "Please contact the campus help desk.", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Get one item",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items/{{itemId}}" }
+    },
+    {
+      "name": "Mark item CLAIMED",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"CLAIMED\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/items/{{itemId}}/status"
+      }
+    },
+    {
+      "name": "Delete item",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/items/{{itemId}}" }
+    }
+  ]
+}
