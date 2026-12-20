@@ -1,0 +1,111 @@
+# AI-Assisted Development Experience (Code0)
+
+During the development of SpotBack, I used **Code0**, an AI-powered coding assistant integrated into Visual Studio Code, to analyse the application architecture, understand implementation workflows, review integrations and identify testing gaps.
+
+The following five activities summarise how Code0 supported my development and learning process.
+
+## Activity 1: Project Architecture Analysis
+
+**Objective:** Understand the overall structure and architecture of SpotBack.
+
+**Work performed:**
+- Analysed project folders and package configurations.
+- Identified React frontend and Express backend responsibilities.
+- Reviewed server startup and MongoDB connection.
+- Identified routes, controllers, models, middleware and configuration files.
+- Traced frontend-to-backend API communication.
+
+**Verification:** Cross-checked identified files and functions against the actual source code.
+
+**Outcome:** Understood the overall MERN architecture and component interactions.
+
+## Activity 2: React Frontend Analysis
+
+**Objective:** Understand frontend implementation and user interactions.
+
+**Work performed:**
+- Reviewed React entry points and main components.
+- Analysed LOST and FOUND submission workflows.
+- Examined form state, validation and image previews.
+- Reviewed search, filtering, pagination and item listing.
+- Traced API requests through the `apiRequest` helper.
+- Examined loading states, error messages and notifications.
+
+**Verification:** Reviewed the corresponding components, event handlers and API helper functions.
+
+**Outcome:** Improved understanding of React state management, form handling and frontend API integration.
+
+## Activity 3: Backend API Analysis
+
+**Objective:** Understand Express APIs and backend request handling.
+
+**Work performed:**
+- Reviewed server startup and database connection.
+- Traced API routes to controller functions.
+- Analysed GET, POST, PATCH and DELETE operations.
+- Examined Zod request validation and Multer image uploads.
+- Reviewed invalid-route handling and global error middleware.
+- Traced API responses returned to the frontend.
+
+**Verification:** Checked the actual routes, controllers, validation schemas and middleware.
+
+**Outcome:** Gained practical understanding of REST APIs, request validation and backend error handling.
+
+## Activity 4: MongoDB and Cloudinary Integration Review
+
+**Objective:** Understand database operations and cloud-based image storage.
+
+**Work performed:**
+- Reviewed MongoDB connection configuration using Mongoose.
+- Analysed the Item schema, fields, enums, timestamps and indexes.
+- Examined item creation, retrieval, updating and deletion.
+- Reviewed Cloudinary configuration and image upload streams.
+- Traced storage of image URLs and public IDs in MongoDB.
+- Examined image deletion, cleanup and failure handling.
+
+**Verification:** Inspected the database configuration, Mongoose model, Cloudinary helpers and controller operations.
+
+**Outcome:** Understood database persistence, cloud image management and resource cleanup.
+
+## Activity 5: Testing and Debugging Review
+
+**Objective:** Evaluate existing tests and identify missing test coverage.
+
+**Work performed:**
+- Identified Vitest as the backend testing framework.
+- Reviewed root and server test scripts.
+- Analysed existing Zod validator unit tests.
+- Identified missing automated tests for controllers, routes, middleware, database, Cloudinary and frontend functionality.
+- Explored manual testing scenarios for LOST and FOUND workflows.
+- Reviewed edge cases involving image validation, invalid IDs, pagination and errors.
+
+**Verification:** Checked the test configuration, executed the test command and reviewed its results.
+
+**Test execution results:**
+
+| Test detail | Result |
+|---|---|
+| Framework | Vitest |
+| Test file | `tests/itemValidator.test.js` |
+| Test files | 1 |
+| Passed | 5 |
+| Failed | 0 |
+| Client-side tests | Not configured |
+
+**Outcome:** All five existing backend validator tests passed. Additional automated and manual testing opportunities were identified.
+
+## Overall Experience
+
+Code0 helped me analyse the SpotBack codebase, understand application workflows and identify areas for improvement. I used its explanations as guidance and independently verified them against the actual source code and test results.
+
+Through these five activities, I strengthened my understanding of:
+
+- MERN stack architecture.
+- React components and state management.
+- Node.js, Express and REST APIs.
+- MongoDB and Mongoose.
+- Cloudinary image storage.
+- Validation and error handling.
+- Software testing and debugging.
+
+**Note:** Code0 was used primarily for code analysis, understanding and review. All five activities represent the AI-assisted work performed during SpotBack development, with independent verification of the relevant implementation.
